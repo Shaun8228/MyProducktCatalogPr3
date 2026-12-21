@@ -1,0 +1,22 @@
+﻿@model ProductCatalogMVC.Models.Category
+
+@{
+    ViewData["Title"] = "Удаление категории";
+}
+
+<h2 class="text-danger">Удаление категории</h2>
+<p>Вы уверены, что хотите удалить эту категорию? Вместе с ней удалятся все связанные товары.</p>
+
+<dl class="row">
+    <dt class="col-sm-3">Название</dt>
+    <dd class="col-sm-9">@Model.Title</dd>
+
+    <dt class="col-sm-3">Примечание</dt>
+    <dd class="col-sm-9">@Model.Note</dd>
+</dl>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Удалить</button>
+    <a asp-action="Index" class="btn btn-secondary">Отмена</a>
+</form>
